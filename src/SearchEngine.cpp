@@ -32,7 +32,9 @@ std::vector<SearchResult> SearchEngine::rankedSearch(const std::string& query) c
 }
 
 std::vector<SearchResult> SearchEngine::topKSearch(const std::string& query, std::size_t limit) const {
-    return TopK{}.select(rankedSearch(query), limit);
+    auto results = rankedSearch(query);
+    if (results.size() > limit) results.resize(limit);
+    return results;
 }
 
 std::vector<SearchResult> SearchEngine::bm25Search(const std::string& query, double k1, double b) const {
@@ -41,7 +43,9 @@ std::vector<SearchResult> SearchEngine::bm25Search(const std::string& query, dou
 
 std::vector<SearchResult> SearchEngine::bm25TopKSearch(const std::string& query, std::size_t limit,
                                                        double k1, double b) const {
-    return TopK{}.select(bm25Search(query, k1, b), limit);
+    auto results = bm25Search(query, k1, b);
+    if (results.size() > limit) results.resize(limit);
+    return results;
 }
 
 std::vector<std::string> SearchEngine::suggest(const std::string& prefix, std::size_t limit) const {
