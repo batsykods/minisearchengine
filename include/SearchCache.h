@@ -16,6 +16,10 @@ private:
 
 public:
     explicit SearchCache(std::size_t capacity);
+    SearchCache(const SearchCache&) = delete;
+    SearchCache& operator=(const SearchCache&) = delete;
+    SearchCache(SearchCache&&) = delete;
+    SearchCache& operator=(SearchCache&&) = delete;
     bool get(const std::string& query, std::vector<int>& results);
     void put(const std::string& query, const std::vector<int>& results);
     void clear();
