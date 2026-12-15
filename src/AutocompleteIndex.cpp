@@ -15,14 +15,29 @@ void AutocompleteIndex::insert(const std::string& word) {
 }
 
 void AutocompleteIndex::collect(const Node& node, std::string& current, std::vector<std::string>& output, std::size_t limit) {
+    using Iterator = decltype(node.children.cbegin());
+    struct Frame {
+        Iterator next;
+        Iterator end;
+    };
     if (output.size() >= limit) return;
+    const auto prefixLength = current.size();
+    std::vector<Frame> stack;
     if (node.terminal) output.push_back(current);
-    for (const auto& [character, child] : node.children) {
-        if (output.size() >= limit) break;
+    stack.push_back({node.children.cbegin(), node.children.cend()});
+    while (!stack.empty() && output.size() < limit) {
+        auto& frame = stack.back();
+        if (frame.next == frame.end) {
+            stack.pop_back();
+            if (!stack.empty()) current.pop_back();
+            continue;
+        }
+        const auto& [character, child] = *frame.next++;
         current.push_back(character);
-        collect(*child, current, output, limit);
-        current.pop_back();
+        if (child->terminal) output.push_back(current);
+        stack.push_back({child->children.cbegin(), child->children.cend()});
     }
+    current.resize(prefixLength);
 }
 
 std::vector<std::string> AutocompleteIndex::suggest(const std::string& prefix, std::size_t limit) const {
