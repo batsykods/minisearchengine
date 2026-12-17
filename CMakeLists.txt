@@ -890,6 +890,10 @@ add_search_test(tokenizer_maximum_token_density tests/tokenizer_maximum_token_de
 add_search_test(snippet_exact_requested_length tests/snippet_exact_requested_length.cpp)
 add_search_test(search_engine_document_ingestion tests/search_engine_document_ingestion.cpp)
 
+add_search_test(autocomplete_deep_trie tests/autocomplete_deep_trie.cpp)
+add_executable(index_insertion_benchmark benchmarks/index_insertion.cpp)
+target_link_libraries(index_insertion_benchmark PRIVATE search_core)
+
 get_property(REGISTERED_SEARCH_TEST_FILES GLOBAL PROPERTY SEARCH_TEST_SOURCES)
 list(LENGTH REGISTERED_SEARCH_TEST_FILES REGISTERED_SEARCH_TEST_COUNT)
 list(REMOVE_DUPLICATES REGISTERED_SEARCH_TEST_FILES)
