@@ -34,3 +34,10 @@ jobs:
         run: cmake --build build --config Debug --parallel 2
       - name: Test
         run: ctest --test-dir build -C Debug --output-on-failure --no-tests=error
+      - name: Benchmark ordered and reverse index insertion (Linux Release)
+        if: runner.os == 'Linux'
+        run: |
+          cmake -S . -B build-bench -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-bench --target index_insertion_benchmark --parallel 2
+          ./build-bench/index_insertion_benchmark > index-insertion.csv
+          cat index-insertion.csv
