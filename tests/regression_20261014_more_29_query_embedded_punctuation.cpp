@@ -1,5 +1,8 @@
-#include <cassert>
-#include <string>
-#include <vector>
 #include "QueryProcessor.h"
-int main(){ InvertedIndex i; i.addDocument(8,{"alphabeta"}); QueryProcessor q; assert((q.search(i,"alpha-beta")==std::vector<int>{8})); return 0; }
+int main() {
+    InvertedIndex index;
+    index.addDocument(8, {"alpha", "beta"});
+    index.addDocument(9, {"alphabeta"});
+    index.addDocument(10, {"beta"});
+    return QueryProcessor{}.search(index, "alpha-beta") == std::vector<int>{8} ? 0 : 1;
+}

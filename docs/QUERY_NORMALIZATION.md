@@ -1,14 +1,13 @@
 # Query Normalization Contract
 
-The current query tokenizer splits on whitespace, removes non-alphanumeric characters from each token, and converts remaining characters to lowercase. Empty normalized tokens are discarded.
+Document and query tokenization share the same ASCII tokenizer. Every non-alphanumeric byte is a delimiter; ASCII letters are lowercased and empty tokens are discarded. QueryProcessor applies AND semantics to distinct normalized terms.
 
-Examples:
-
-| Input | Normalized token |
+| Input | Normalized tokens |
 |---|---|
-| `Search` | `search` |
-| `alpha-beta` | `alphabeta` |
-| `!!!` | discarded |
-| `C++17` | `c17` |
+| Search | search |
+| alpha-beta | alpha, beta |
+| alpha/beta | alpha, beta |
+| !!! | none |
+| C++17 | c, 17 |
 
-This is a deliberately simple normalization strategy. It does not provide Unicode-aware tokenization, stemming, lemmatization, or language-specific segmentation. Query normalization should eventually share a common implementation with document tokenization to avoid mismatched terms.
+InvertedIndex::addDocument expects pretokenized input; SearchEngine::addTextDocument applies the tokenizer to raw text. No Unicode-aware segmentation, stemming or lemmatization is provided.
